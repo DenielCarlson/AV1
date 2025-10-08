@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <meta charset="UTF-8">
+    <title>Lista de Funcionários</title>
+</head>
+<body>
+
+<main>
+    <section>
+        <h1>Funcionários</h1>
+
+        <!-- Botão para cadastrar novo funcionário -->
+        <div>
+            <a th:href="@{/funcionario}">
+                <button class="btn-default" type="button">Cadastrar Funcionário</button>
+            </a>
+
+            <a th:href="@{/departamento/listar}">
+                <button class="btn-default" type="button">Listar departamentos</button>
+            </a>
+        </div>
+
+        <!-- Tabela de funcionários -->
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Data de Admissão</th>
+                <th>Departamento</th>
+                <th>Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="funcionario : ${funcionarios}">
+                <td th:text="${funcionario.id}">1</td>
+                <td th:text="${funcionario.nome}">João da Silva</td>
+                <td th:text="${funcionario.email}">joao@email.com</td>
+                <td th:text="${funcionario.dataAdmissao}">2025-10-07</td>
+                <td th:text="${funcionario.departamento.nome}">TI</td>
+                <td>
+                    <a th:href="@{/funcionario/editar/{id}(id=${funcionario.id})}">
+                        <button class="btn-edit" type="button">Editar</button>
+                    </a>
+                    <form th:action="@{/funcionario/deletar/{id}(id=${funcionario.id})}" method="POST" style="display:inline;">
+                        <button class="btn-delete" type="submit"
+                                onclick="return confirm('Tem certeza que deseja excluir este funcionário?');">
+                            Excluir
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+</body>
+</html>

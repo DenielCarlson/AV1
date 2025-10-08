@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <meta charset="UTF-8">
+    <title>Lista de Departamentos</title>
+</head>
+<body>
+
+<main>
+    <section>
+        <h1>Departamentos</h1>
+
+        <!-- Botão para cadastrar novo departamento -->
+        <div>
+            <a th:href="@{/departamento}">
+                <button class="btn-default" type="button">Cadastrar Departamento</button>
+            </a>
+
+            <a th:href="@{/funcionario/listar}">
+                <button class="btn-default" type="button">Listar funcionários</button>
+            </a>
+        </div>
+
+        <!-- Tabela de departamentos -->
+        <table>
+            <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Localização</th>
+                <th>Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="departamento : ${departamentos}">
+                <td th:text="${departamento.nome}">Nome</td>
+                <td th:text="${departamento.localizacao}">Localização</td>
+                <td>
+                    <a th:href="@{/departamento/editar/{id}(id=${departamento.id})}">
+                        <button class="btn-edit" type="button">Editar</button>
+                    </a>
+                    <form th:action="@{/departamento/deletar/{id}(id=${departamento.id})}" method="POST" th:object="${departamento}" style="display: inline;">
+                        <button class="btn-delete" type="submit" onclick="return confirm('Tem certeza que deseja excluir este departamento?');">
+                            Excluir
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+</body>
+</html>

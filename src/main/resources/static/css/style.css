@@ -1,0 +1,137 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* Ajuste apenas para formulários dentro da lista */
+table form {
+    display: inline;
+    margin: 0;
+}
+
+table form div {
+    margin: 0;
+    width: auto;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input, select {
+    padding: 8px;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* ========================
+   Botões
+======================== */
+.btn-default {
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.btn-default:hover {
+    background-color: #1a252f;
+}
+
+.btn-submit {
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.btn-submit:hover {
+    background-color: #1e8449;
+}
+
+.btn-edit {
+    background-color: #2980b9;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.btn-edit:hover {
+    background-color: #1c5980;
+}
+
+.btn-delete {
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.btn-delete:hover {
+    background-color: #922b21;
+}
+
+/* ========================
+   Tabela
+======================== */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 900px;
+    background: white;
+    border: 1px solid #ddd;
+    margin-bottom: 30px;
+}
+
+table th, table td {
+    text-align: left;
+    padding: 10px;
+}
+
+
+table th {
+    background-color: #2f2f2f;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    padding: 12px;
+}
+
+
+table tr {
+    background-color: white;
+}

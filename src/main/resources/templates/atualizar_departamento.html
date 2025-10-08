@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="stylesheet" th:href="@{/css/form.css}" />
+    <meta charset="UTF-8" />
+    <title>Editar Departamento</title>
+</head>
+<body>
+
+<main>
+    <section>
+        <h1>Editar Departamento</h1>
+
+        <form th:action="@{/departamento/editar}" method="post" th:object="${departamento}">
+            <input type="hidden" id="id" th:field="*{id}" required />
+
+            <div>
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" th:field="*{nome}" required />
+            </div>
+
+            <div>
+                <label for="localizacao">Localização:</label>
+                <input type="text" id="localizacao" th:field="*{localizacao}" required />
+            </div>
+
+            <div>
+                <button class="btn-submit" type="submit">Salvar Alterações</button>
+                <a th:href="@{/departamento/listar}">
+                    <button class="btn-delete" type="button">Cancelar</button>
+                </a>
+            </div>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>

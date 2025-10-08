@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="stylesheet" th:href="@{/css/form.css}" />
+    <meta charset="UTF-8">
+    <title>Editar Funcionário</title>
+</head>
+<body>
+
+<main>
+    <section>
+        <h1>Editar Funcionário</h1>
+
+        <form th:action="@{/funcionario/editar}" th:object="${funcionario}" method="post">
+            <input type="hidden" th:field="*{id}" />
+
+            <div>
+                <label for="nome">Nome:</label><br>
+                <input type="text" id="nome" th:field="*{nome}" required>
+            </div>
+
+            <div>
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" th:field="*{email}" required>
+            </div>
+
+            <div>
+                <label for="dataAdmissao">Data de Admissão:</label><br>
+                <input type="date" id="dataAdmissao" th:field="*{dataAdmissao}" required>
+            </div>
+
+            <div>
+                <label for="departamento">Departamento:</label><br>
+                <select id="departamento" th:field="*{departamento}" required>
+                    <option th:each="dep : ${departamentos}"
+                            th:value="${dep.id}"
+                            th:text="${dep.nome}"
+                            th:selected="${dep.id} == ${funcionario.departamento.id}">
+                    </option>
+                </select>
+            </div>
+
+            <div>
+                <button class="btn-submit" type="submit">Salvar Alterações</button>
+                <a th:href="@{/funcionario/listar}">
+                    <button class="btn-delete" type="button">Cancelar</button>
+                </a>
+            </div>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>
